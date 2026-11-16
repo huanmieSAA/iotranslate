@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         TETR.IO中文翻译
 // @namespace    https://github.com/huanmieSAA/iotranslate
-// @version      2.2.7
-// @description  将TETR.IO中的大部分可编辑内容翻译成中文。制作鸣谢：mrz,xb，渣渣120，B4093，scdhh，棉soft以及方块群友。
+// @version      2.2.8
+// @description  将TETR.IO中的大部分可编辑内容翻译成中文。制作鸣谢：mrz,xb，渣渣120，B4093以及方块群友。2.2.8：优化双人文本翻译性能。
 // @match        https://*.tetr.io/*
 // @grant        GM_registerMenuCommand
 // @grant        unsafeWindow
@@ -33,6 +33,29 @@
 
     // 常规文本
     const textMap = {
+        "WINS AGAINST OPENERS": "对开局策略高胜率",
+        "WINS AGAINST INF DS'ERS": "对挖掘策略高胜率",
+        "WINS AGAINST STRIDERS": "对火力策略高胜率",
+        "WINS AGAINST PLONKERS": "对反击策略高胜率",
+        "LOSES AGAINST OPENERS": "对开局策略低胜率",
+        "LOSES AGAINST INF DS'ERS": "对挖掘策略低胜率",
+        "LOSES AGAINST STRIDERS": "对火力策略低胜率",
+        "LOSES AGAINST PLONKERS": "对反击策略低胜率",
+        "LOW VS": "低VS",
+        "LOW APM": "低APM",
+        "LOW PPS": "低PPS",
+        "HIGH VS": "高VS",
+        "HIGH APM": "高APM",
+        "HIGH PPS": "高PPS",
+        PLONKER: "使用反击策略",
+        "INF DS'ER": "使用挖掘策略",
+        "LEVEL HEADED": "头脑清醒",
+        "GOOD MOOD": "手感火热",
+        "BAD MOOD": "手感不佳",
+        "OVER CONFIDENT": "过度自信",
+        VENGEANCE: "复仇之心",
+        STRIDER: "使用火力策略",
+        OPENER: "使用开局策略",
         //初始界面文本
         JOIN: "加入",
         "total players": "总玩家数",
@@ -93,17 +116,6 @@
         "use your authenticator app to get a six-digit code, or use one of your recovery codes.": "使用你的认证器应用程序获得一个六位数的代码，或使用你的一个恢复代码。",
         "reset your password": "重置你的密码",
         "enter a new password to regain access to your account": "输入一个新的密码，重新进入你的账户",
-        "THIS TETR.IO CLIENT HAS BEEN MODIFIED": "此 TETR.IO 客户端已被修改",
-        "Third-party modifications to TETR.IO are not supported by the TETR.IO team and may have compatibility, performance and safety issues.": "TETR.IO 团队不支持任何第三方修改版本，这些修改可能导致兼容性、性能及安全问题。",
-        "Do not report any issues while using third-party modifications. Modifications that alter gameplay are strictly forbidden.": "使用第三方修改版本时，请勿反馈任何问题。严禁使用任何改变游戏玩法的修改。",
-        "This message will disappear after 10 seconds": "此提示将在 10 秒后消失",
-        "":"",
-        "":"",
-        "":"",
-        "":"",
-        "":"",
-        "":"",
-        "":"",
         //删除账号相关文本
         "delete my account": "删除我的账户",
         "DELETE YOUR ACCOUNT?": "删除你的账户？",
@@ -142,7 +154,6 @@
         "Earn a badge that reflects your final placement!": "您将获得一枚对应您最终排名的徽章",
         "July 26th": "7月26日",
         ": Season 1 ends": "：第一赛季结束",
-        "":"",
         TIMELINE: "时间表",
         "July 26th through August 2nd: Season 1 Post-Season (unranked, Season 1 rules)": "7 月 26 日至 8 月 2 日： 第一赛季过渡赛阶段（无排名，第一赛季规则）",
         "August 2nd": "8月2日",
@@ -155,7 +166,7 @@
         "ANONYMOUS USERS MAY NOT ENTER TETRA LEAGUE": "匿名玩家无法参与TETRA联赛",
         "fight players of your skill in ranked duels": "与水平相当的玩家进行参与排名的对决",
         "this user is playing anonymously": "该用户正在匿名游戏",
-        "- games won:": "- 获胜场次：",
+        "games won": "获胜次数",
         "IN QUEUE -": "排队中 - ",
         "IN GAME": "游戏中",
         "ENTER MATCHMAKING": "进入匹配",
@@ -189,8 +200,6 @@
         "MATCH SUSPENDED": "对局暂停",
         "Your opponent has disconnected, but may still return.": "您的对手已断开连接，但仍有可能重连。",
         "Your will gain points as you wait. If your opponent does not return,you win by default.": "您将会获得一分等待奖励。如果对手没有重连，则您直接获胜。",
-        "Chat is not available this game, either because a player has disabled it or due to an active ban on a player's account.":"本局游戏中聊天功能不可用，可能是因为某个玩家禁用了聊天或其账户被禁用。",
-        "left the room":"离开房间",
         //快速游戏相关文本
         "QUICK PLAY": "快速游戏",
         "jump into a currently ongoing match": "加入正在进行的比赛",
@@ -259,7 +268,7 @@
         "reach floor 3 to unlock": "抵达3层解锁",
         "non-garbage minos are only visible once every five seconds": "非垃圾行方块每五秒显形一次",
         "reach floor 7 to unlock": "抵达7层解锁",
-        "all-spins are rewarded, but doing the same clear twice is penalized": "all-spins将启用奖励，但重复进行相同类型的消除将会受到惩罚",
+        "all-spins are rewarded, but doing the same clear twice is penalized": "all-spins将启用奖励，但重复使用相同的攻击文本将会受到惩罚",
         "reach floor 8 to unlock": "抵达8层解锁",
         DUO: "双人模式",
         "scale the tower together with someone you hold close": "与好友一起攀登高塔",
@@ -466,7 +475,6 @@
         "garbage target bonus": "垃圾行目标奖励",
         "garbage entry": "垃圾行输入方式",
         "garbage are": "垃圾行等待时间",
-        "garbage are hesitation": "消行延迟补偿",
         "garbage queue": "垃圾行队列",
         INSTANT: "即时",
         "garbage enters instantly": "垃圾行立即生成",
@@ -718,7 +726,7 @@
         "When the world descends into chaos, the grandmaster remains at peace.": "纵使世界混乱，大师亦巍然不动。",
         "THE ESCAPE ARTIST": "金蝉脱壳",
         '"An impossible situation! A daring illusionist! Will he make it out alive?"': "“绝对不可能逃脱的处境加上一个大胆的魔术师！他能创造奇迹吗？”",
-        'garbage lines cleared using Spins while using the "Double Hole Garbage", "Messier Garbage" and "All-Spin" mods': "在启用“空洞诅咒”，“垃圾之乱”和“ALL-SPIN”模组的情况下使用旋转消除的垃圾行数",
+        'garbage lines cleared using Spins while using the "Double Hole Garbage", "Messier Garbage" and "All-Spin" mods': "在启用“空洞诅咒”，“垃圾之乱”和“ALL-SPIN”模组的情况下消除的垃圾行数",
         "EMPEROR'S DECADENCE": "皇帝的懦弱",
         'highest floor discovered while using the "Expert Mode", "Double Hole Garbage" and "No Hold" mods': "在启用“专家模式”，“空洞诅咒”和“禁止暂存”模组的情况下抵达的最高层数",
         "The Devil's lesson in humility.": "吃一堑，长一智。",
@@ -823,10 +831,7 @@
         "GRAND AUDIENCE": "最佳观众",
         'Type a message containing "gg" within 10 seconds after spectating a Quick Play world record being broken': "在观看快速游戏世界纪录被打破后的10秒内在公共频道发送包含“gg”的信息",
         '"You\'re not gonna want to miss this one!" -Arena Ticket Scalper': "“您绝对不想错过这次精彩时刻！” -场馆黄牛",
-        "THE FOOL II": "愚者 II",
-        "highest floor discovered with the \"Mutation\" mod": "在启用“突变”模组的情况下抵达的最高楼层",
-        "Only a fool would commit heresy this blatantly.": "只有愚者才敢如此明目张胆地亵渎禁忌。",
-        "ROLLING THE SNOWMAN 2024": "堆雪人 2024",
+        "": "",
         "": "",
         "": "",
         "": "",
@@ -848,11 +853,6 @@
         OTHER: "其他",
         "otherwise not listed abuse against the TETR.IO terms of service, such as users under the age of 13, or rules, such as impersonation.": "其他未列出的违反TETR.IO服务条款的滥用行为，包括但不限于未满13岁的用户、冒名顶替等。",
         CANCEL: "取消",
-        "THANK YOU FOR REPORTING": "感谢您的举报",
-        "thank you for your recent report! reports like yours help us identify those who disrupt TETR.IO for everyone.": "感谢您最近提交的举报！正是有了您这样的举报，我们才能发现那些破坏 TETR.IO 游戏环境的玩家。",
-        "your recent reports led to actions against a badly behaving player and their account. thank you for making TETR.IO a better place!": "根据您最近提交的举报，我们已对一名行为不当的玩家及其账号采取了处罚措施。感谢您为改善 TETR.IO 的游戏环境做出的贡献！",
-        "we hope you'll continue assisting us by reporting bad behavior in the future, as well.": "我们也希望您今后能继续举报不当行为，与我们共同维护良好的游戏环境。",
-        "TETR.IO STAFF": "TETR.IO 管理团队",
         //连接错误相关文本
         "CONNECTION ERROR": "连接错误",
         "a connection error has occured and the connection was closed unexpectedly.": "发生了连接错误，连接被意外关闭。",
@@ -864,8 +864,6 @@
         SOLO: "单人模式",
         "challenge yourself and top the leaderboards": "挑战自我，登上排行榜的榜首。",
         "press START to begin playing": "按下开始游戏进行游玩",
-        "retry":"再来一把",
-        "back to title":"返回主页面",
         //40行竞速相关文本
         "CLEAR 40 LINES!": "消除四十行！",
         "GO!": "开始！",
@@ -1026,15 +1024,12 @@
         "display the amount of garbage lines cleared in this slot": "在这个槽位中显示已消除的垃圾行数",
         //设置内文本
         CONFIG: "设置",
-        "CONFIG / ACCOUNT":"设置 / 账户",
-        "CONFIG /":"设置 /",
         "tweak your":"调整你的",
         "tweak your <>TETRIO<> experience": "调整<>TETRIO<>游戏体验",
         "tweak your settings for a better": "调整设置以享受更好的",
-        "CHANGE SETTINGS IN YOUR":"调整你的",
         experience: "游戏体验",
         "DESKTOP V": "桌面客户端 V",
-        "you are using the desktop client! you can adjust its extra options on this page.": "你正在使用桌面客户端！您可以在本页面调整附加选项。",
+        "you are using the desktop client! you can adjust its extra options on this page:": "你正在使用桌面客户端！您可以在本页面调整附加选项",
         "• hit F11 to go FULL SCREEN": "• 按F11进入全屏模式",
         "• hit F5 to reload": "• 按F5重新加载",
         "• hit CTRL+SHIFT+I to open the CONSOLE": "• 按CTRL+SHIFT+I打开控制台。",
@@ -1047,7 +1042,6 @@
         "enable HARD VSYNC": "启用垂直同步",
         "FRAMERATE LIMITER": "帧数限制器",
         "VSYNC (CAP FRAMERATE TO OUTPUT)":"启用垂直同步",
-        "DISABLING VSYNC HAS MIXED RESULTS DEPENDING ON HARDWARE AND SOFTWARE CONFIGURATIONS, AND WILL USE MORE SYSTEM RESOURCES.": "关闭垂直同步的效果因硬件和软件配置而异，且会占用更多系统资源。",
         "INSTALL UPDATES AUTOMATICALLY IF POSSIBLE":"启用自动更新",
         "enable DISCORD RICH PRESENCE": "启用DISCORD RICH PRESENCE功能。",
         "flash taskbar icon": "任务栏图标闪烁",
@@ -1057,7 +1051,6 @@
         "i'm a grinch (disable most holiday cheer)": "我是格林奇 （禁用节日特效）",
         "add salt to the board (prevent snow accumulating on it)": "在方块上撒点盐（雪不会堆积在方块上）",
         "CHANGE SETTINGS FOR": "设置",
-        "DESKTOP SETTINGS": "桌面客户端设置",
         "": "",
         "": "",
         //键位文本
@@ -1199,7 +1192,6 @@
         "show the welcome guide": "显示新玩家引导",
         //通知相关文本
         "room configuration updated!":"房间设置已更新！",
-        "changing VSYNC MODE requires a full restart to go in effect. close TETR.IO, then reopen it.": "更改垂直同步模式后，需要完全重启游戏才能生效。请关闭 TETR.IO，然后重新启动。",
         NOTIFICATIONS: "通知",
         "show desktop notifications": "推送系统通知",
         "suppress notifications while ingame": "禁止游戏中的通知",
@@ -1212,7 +1204,6 @@
         "NOTIFY ME WHEN SOMEONE INVITES ME TO A ROOM": "当有人邀请我加入一个房间时通知我",
         "OTHER NOTIFICATIONS": "其他通知",
         "NOTIFY ME WHEN A NON-FRIEND SENDS ME A DIRECT MESSAGE": "当陌生人直接给我发信息时通知我",
-        "privacy preferences changed!":"隐私设置已更改！",
         //个性化相关文本
         CUSTOMIZATION: "个性化",
         "use custom background image": "使用自定义背景图片",
@@ -1235,58 +1226,11 @@
         "fetching replay…": "获取回放中···",
         "fetching achievements…": "获取成就中···",
         "getting ready to spectate…": "正在准备旁观对局···",
-        //赞助者相关文本
-        "SUPPORT TETR.IO": "支持 TETR.IO",
-        "Ever since starting TETR.IO back in February of 2019, I've always tried running it in a way I feel is fair. While it may be an .io-game, I don't want to go down the path of other such games. I want to pride myself on my game, not on my bottom line. TETR.IO will always be": "自从 2019 年 2 月创立 TETR.IO 以来，我始终努力以自己认为公平的方式运营这款游戏。虽然它是一款 .io 游戏，但我不希望它走上其他同类游戏的老路。我希望引以为傲的是游戏本身，而不是它能赚多少钱。TETR.IO 将始终坚持",
-        "free-to-win": "免费也能赢",
-        ", with monetization being optional for all players. Please help me sustain this goal, by supporting me, and get some cool benefits! While they won't improve your skill, they might make you stand out among friends, and rep your support! ♥": "的理念，所有付费内容均由玩家自愿选择。希望你能通过赞助帮助我坚持这一目标，同时获得一些酷炫的专属权益！虽然这些权益不会提升你的游戏水平，但能让你在朋友中脱颖而出，彰显你对游戏的支持！♥",
-        "— osk, founder and developer of TETR.IO": "—— osk，TETR.IO 创始人兼开发者",
-        "DUO QUICK PLAY": "快速游戏双人模式",
-        ", a co-op quick play climb (only one player needs supporter)": "，与好友合作挑战快速游戏（只需一人拥有赞助者身份）",
-        "show off with a very special": "通过独特的",
-        "profile badge": "个人资料徽章",
-        "customize your profile with a": "使用",
-        "profile banner": "个人资料横幅",
-        "And": "以及",
-        "Section": "板块",
-        "Easily": "轻松",
-        "change your username": "修改用户名",
-        "once a month and": "，每月一次，并可按需",
-        "change your country": "更改所属国家或地区",
-        "on demand": "",
-        "get access to": "解锁",
-        "exclusive supporter emotes": "赞助者专属表情",
-        "set a": "为公开或私人房间设置",
-        "custom room ID": "自定义房间 ID",
-        "on your public and private rooms": "",
-        "have up to": "好友数量上限提升至",
-        "500 friends": "500 人",
-        ", up from 50": "，原上限为 50 人",
-        "get an exclusive": "在 Discord 中获得专属",
-        "supporter role": "赞助者身份组",
-        "in the discord": "",
-        "hide all": "隐藏游戏及 TETRA CHANNEL 中的所有",
-        "Ads": "广告",
-        "from the game and tetra channel": "",
-        "and get that warm feeling of": "更能收获一份",
-        "supporting a project you love": "支持心爱项目的满足感",
-        "TETR.IO Supporter is a": "TETR.IO 赞助者采用",
-        "non-recurring payment": "一次性付款，不自动续费",
-        ". If you buy it while still being a supporter, it will extend the duration of your existing supporter status.": "。如果你在赞助者身份尚未到期时再次购买，新的赞助时长将累加至现有有效期。",
-        "Gift to other player(s)": "赠送给其他玩家",
-        "save 20% by gifting": "赠送可享八折优惠",
-        "...or pick a custom length (up to 1200 months)": "……或自定义赞助时长（最长 1200 个月）",
-        "will be converted to your local currency on payment": "付款时将自动换算为你的当地货币",
-        "SUPPORT!": "立即赞助！",
         //账户相关文本
         ACCOUNT: "账户",
         "ORDER HISTORY": "历史订单",
         "view previous orders": "查看以前的订单",
-        "Your supporter status expired": "你的赞助者身份已过期于",
-        "ago.": "前。",
-        "You have contributed": "截至目前，你已累计为 TETR.IO 的开发贡献了",
-        "to TETR.IO development so far — thank you so much!": "—— 非常感谢你的支持！",
-        "SUPPORT OR GIFT": "支持或送礼",
+        "SUPPORT OR GIFT": "支持或捐赠",
         "LOG OUT ALL": "登出所有",
         AVATAR: "头像",
         "a nice, 2MB max. image to represent yourself, or a generic identicon if none is chosen.": "用一张漂亮的、最大2MB的图片来作为你自己的头像，如果没有选择的话，可以选择一个通用的标识。",
@@ -1295,8 +1239,8 @@
         BANNER: "横标",
         "a nice, 2MB max. image to display behind your profile and": "一个漂亮的，最大2MB的图片，显示在你的个人资料后面，以及",
         userpage: "个人空间",
-        ". target resolution is 1920x240.": ",图片目标分辨率为1920x240",
-        "ABOUT ME": "个性签名",
+        ". target resolution is 1920x240.": ",图片目标分辨率为1920×240",
+        "ABOUT ME": "关于我",
         COUNTRY: "地区",
         PRIVACY: "隐私",
         SAVE: "保存",
@@ -1354,7 +1298,7 @@
         "Anonymous accounts have no meaningful statistics and cannot save replays.":"匿名账号没有有意义的统计数据，也无法保存回放。",
         "Information about this user is temporarily unavailable.":"目前无法获取此用户的相关信息。",
         "BOT ACCOUNT":"机器人账号",
-        "this is a known bot. all bots must have this tag, or it and its owners will be permanently banned.":"这是一个已获批准的机器人账号。未标注此标签的机器人及其创建者一经发现即被封禁。",
+        "This is an approved bot account. Bots that do not have this tag are banned on sight, together with their creators.":"这是一个已获批准的机器人账号。未标注此标签的机器人及其创建者一经发现即被封禁。",
         "This bot is operated by":"该机器人的作者是",
         //关于相关文本
         ABOUT: "关于",
@@ -1466,10 +1410,6 @@
         "THANK YOU FOR GIFTING!": "感谢您的赠送！",
         very: "非常",
         "has gifted you": "已经赠送您了",
-        "Match result nullified": "对局结果已作废",
-        "The result of your match with": "您与该玩家的对局结果",
-        "has been nullified.": "已被作废。",
-        "As a result, you have gained": "因此，您获得了",
         "": "",
         "": "",
         "": "",
@@ -1576,8 +1516,8 @@
         "Follow TETR.IO on Twitter - be the first to hear about updates": "在Twitter上关注TETR.IO——率先了解更新",
         "Join the TETR.IO Discord - follow updates, give feedback and have fun": "加入TETR.IO Discord——关注更新、提供反馈并享受乐趣",
         "View the TETR.IO issue tracker - report bugs and pitch ideas to improve TETR.IO": "查看TETR.IO问题追踪器——报告错误并提出改进TETR.IO的想法",
-        "Support TETR.IO or gift supporter and get cool benefits!": "支持TETR.IO或赠送赞助者身份并获得酷炫福利！",
-        "Support TETR.IO or gift supporter status and get cool benefits!": "支持TETR.IO或赠送赞助者身份并获得酷炫福利！",
+        "Support TETR.IO or gift supporter and get cool benefits!": "支持TETR.IO或赠送支持者身份并获得酷炫福利！",
+        "Support TETR.IO or gift supporter status and get cool benefits!": "支持TETR.IO或赠送支持者身份并获得酷炫福利！",
         "Change the way you control TETR.IO": "改变你控制TETR.IO的按键",
         "Change the way TETR.IO feels": "改变你玩TETR.IO的手感",
         "Change the way TETR.IO sounds": "改变TETR.IO的声音",
@@ -1765,84 +1705,16 @@
         "If enabled, show your current activity in Discord.": "如果启用此选项，将在 Discord 中显示您的当前状态。",
         "If enabled, the taskbar icon will flash when something important happens.": "如果启用此选项，当发生重要事件时，任务栏图标会闪烁。",
         "If enabled, ANGLE wll run in GL compatibility mode. Use this if your streaming software does not work with TETR.lO out of the box. This may impact performance!": "如果启用此选项，ANGLE将以GL兼容模式运行。如果您的直播串流软件无法直接支持 TETR.lO，请使用此选项。这可能会影响性能！",
-        "Presets to apply to this room": "应用于此房间的预设",
-        "The type of system used to generate random pieces.": "用于生成随机方块的系统类型。",
-        "The type of pieces allowed to do spins.": "允许执行旋转判定的方块类型。",
-        "Add +1 to special clears (Quads and (All-)Spins) that clear garbage.": "通过特殊消除（四消和旋转消除）抵消垃圾行时，额外增加 1 行。",
-        "What combo table to use.": "使用的连击攻击表。",
-        "Whether to allow the 180 rotation key to be used.": "是否允许使用 180 度旋转键。",
-        "The type of kicks that pieces can do.": "方块使用的踢墙规则。",
-        "If enabled, use Bombs-style garbage (stack on top to clear) as opposed to the standard.": "启用后，使用炸弹模式的垃圾行（通过在其上方堆叠方块来消除），而非标准垃圾行。",
-        "Whether to allow use of the Hard Drop button.": "是否允许使用硬降键。",
-        "Whether to show the NEXT queue.": "是否显示下一个方块队列。",
-        "Whether to use the HOLD queue.": "是否启用暂存功能。",
-        "Amount of pieces shown in the NEXT queue, if said queue is enabled.": "启用下一个方块队列时，显示的方块数量。",
-        "Whether to never lock, as long as you keep moving the piece.": "是否允许通过持续移动方块来阻止其锁定。",
-        "If enabled, do not disable HOLD after using it.": "启用后，使用暂存功能后不会将其禁用。",
-        "Whether to show the shadow piece.": "是否显示方块落点预览。",
-        "Amount of time in frames in between a piece being placed and the next one spawning.": "方块锁定后到下一个方块生成之间的延迟帧数。",
-        "Amount of time in frames in between a piece being placed and the next one spawning, if a line was cleared.": "消行后到下一个方块生成之间的延迟帧数。",
-        "Whether to enforce the handling settings below.": "是否强制使用以下操作设置。",
-        "Auto Repeat Rate, enforced if 'enforce below handling settings' is enabled.": "自动重复速率（ARR），启用强制操作设置时生效。",
-        "Delayed Auto Shift, enforced if 'enforce below handling settings' is enabled.": "自动移动延迟（DAS），启用强制操作设置时生效。",
-        "Soft Drop Factor, enforced if 'enforce below handling settings' is enabled. Use 41 for MAX.": "软降倍率（SDF），启用强制操作设置时生效。设为 41 表示最大速度。",
-        "If checked, disables being eliminated from stacking above the skyline.": "勾选后，方块堆叠超过场地顶部也不会导致淘汰。",
-        "The width of the playing field.": "游戏场地的宽度。",
-        "The height of the playing field.": "游戏场地的高度。",
-        "GRAVITY & MARGIN TIME": "重力与宽限时间",
-        "Starting gravity (how fast blocks drop). Higher is faster.": "初始重力（方块下落速度），数值越大速度越快。",
-        "The amount of gravity increase per second.": "每秒增加的重力值。",
-        "Amount of time in frames until the gravity starts to increase.": "重力开始增加前的等待帧数。",
-        "Starting garbage multiplier. 1 means normal amount of garbage, 2 means double.": "初始垃圾行倍率。1 表示正常数量，2 表示双倍数量。",
-        "Amount of time in frames until the garbage multiplier starts to increase.": "垃圾行倍率开始增加前的等待帧数。",
-        "The amount of garbage multiplier increase per second.": "每秒增加的垃圾行倍率。",
-        "The chance (from 0 to 1) that the garbage column changes per attack.": "每次攻击时垃圾行空洞列发生变化的概率（0 至 1）。",
-        "The chance (from 0 to 1) that the garbage column changes per garbage row.": "每行垃圾行的空洞列发生变化的概率（0 至 1）。",
-        "If checked, RNG may not roll the same garbage column twice.": "勾选后，随机生成器不会连续两次选择相同的垃圾行空洞列。",
-        "Amount of time in frames until garbage will always pick a different column.": "经过指定帧数后，垃圾行空洞将始终选择不同的列。",
-        "If not using master levels, the amount of frames until a piece locks down.": "未使用大师等级时，方块锁定前的等待帧数。",
-        "The time it takes in frames for garbage to travel.": "垃圾行传送所需的帧数。",
-        "Amount of garbage that may enter the screen at once.": "单次允许进入场地的最大垃圾行数。",
-        "Amount of time in frames until the garbage cap starts to increase.": "垃圾行进入上限开始增加前的等待帧数。",
-        "The amount of garbage cap increase per second.": "每秒增加的垃圾行进入上限。",
-        "Maximum amount the garbage cap may reach.": "垃圾行进入上限所能达到的最大值。",
-        "Maximum amount of garbage the pending queue can hold. Any received garbage beyond this limit is nullified.": "待处理队列可容纳的最大垃圾行数。超过此上限的垃圾行将被抵消。",
-        "Amount of time in frames between each garbage phase. Each pending garbage segment has three phases before activation.": "垃圾行各阶段之间的间隔时间，以帧为单位。每段待生效的垃圾行在激活前都会经历三个阶段。",
-        "Adds a bonus to sent garbage depending on the amount of players targeting you.": "根据当前瞄准你的玩家数量，为发送的垃圾行提供额外加成。",
-        "Amount of pieces of the opener phase. During the opener phase, if your total lines sent is less than the amount pending, you cancel double.": "开局阶段的方块数量。在开局阶段，如果你累计发送的垃圾行数少于待处理的垃圾行数，则抵消能力翻倍。",
-        "Whether garbage should enter instantly or continuously.": "设置垃圾行是瞬间进入还是持续进入。",
-        "Amount of time in frames to wait during garbage spawning. Not applicable to instantaneous entry.": "垃圾行生成时的等待时间，以帧为单位。不适用于垃圾行即时输入模式。",
-        "Amount of extra time in frames to wait during garbage spawning if a line is cleared during the process. Not applicable to instantaneous entry.": "垃圾行生成过程中若发生消行，额外增加的等待时间，以帧为单位。不适用于垃圾行即时输入模式。",
-        "Whether to only activate the first garbage segment in the queue.": "是否仅激活队列中的第一段垃圾行。",
-        "The type of blocking to use.": "设置使用的垃圾行阻挡类型。",
-        "Whether to allow users to click boards to manually target them.": "是否允许玩家通过点击其他玩家的棋盘来手动选择攻击目标。",
-        "Whether to make long Back-to-Back chains become more powerful.": "是否让较长的 Back-to-Back（连续高难度消行）连锁获得更强的攻击效果。",
-        "Whether to charge up a large spike with Back-to-Back, sent by breaking the chain.": "是否通过 Back-to-Back 连锁积蓄强力攻击，并在连锁中断时一次性释放。",
-        "Whether to reward clearing the entire board": "是否对清空整个棋盘给予奖励。",
-        "Amount of garbage sent when performing an All Clear.": "达成全清（All Clear）时发送的垃圾行数量。",
-        "Amount of Back-To-Back chains applied when performing an All Clear.": "达成全清（All Clear）时计入的 Back-to-Back 连锁次数。",
-        "If checked, grants immunity to death right after clearing a line.": "启用后，玩家在消行后会立即获得短暂的死亡保护。",
-        "Whether attacks can be canceled while in transit or during latency.": "是否允许抵消正在传输途中或因网络延迟尚未到达的攻击。",
-        "The type of rounding mode to use for garbage.": "设置垃圾行数量使用的取整方式。",
-        "Never skip the login screen.": "始终显示登录界面。",
-        "Skip the login screen when using a URL to join a room or view a replay.": "通过链接加入房间或观看回放时跳过登录界面。",
-        "Always skip the login screen.": "始终跳过登录界面。",
-        "If enabled, ANGLE will run in GL compatibility mode. Use this if your streaming software does not work with TETR.IO out of the box. This may impact performance!": "启用后，ANGLE 将以 GL 兼容模式运行。如果你的直播或录屏软件无法正常捕获 TETR.IO 画面，请尝试启用此选项。这可能会影响游戏性能！",
-        "If enabled, most/all third-party ads will not show.": "启用后，将隐藏大部分或全部第三方广告。",
-        "Use the screen refresh rate.": "使用屏幕刷新率作为帧率上限。",
-        "Use double the screen refresh rate.": "将帧率上限设为屏幕刷新率的两倍。",
-        "Use quadruple the screen refresh rate.": "将帧率上限设为屏幕刷新率的四倍。",
-        "Do not limit the frame rate. This may slow down other programs on your computer.": "不限制帧率。这可能会降低电脑上其他程序的运行速度。",
-        "If enabled, allow chatting between yourself and other players in Tetra League.": "启用后，允许你与其他Tetra 联赛玩家进行聊天。",
-        "If enabled, show how much time you've played TETR.IO for.": "启用后，将显示你在 TETR.IO 上的游戏时长。",
+        "": "",
+        "": "",
     };
 
     // 特殊文本
     const specialTextMap = {
+        // 兼容 VSYNC 警告中的空白差异，以及逗号处被拆成不同文本节点的情况。
         "DISABLING\\s+VSYNC\\s+HAS\\s+MIXED\\s+RESULTS\\s+DEPENDING\\s+ON\\s+HARDWARE\\s+AND\\s+SOFTWARE\\s+CONFIGURATIONS,\\s*": "关闭垂直同步的效果因硬件和软件配置而异，",
         "AND\\s+WILL\\s+USE\\s+MORE\\s+SYSTEM\\s+RESOURCES\\.": "且会占用更多系统资源。",
         "([0-9]+) (SECONDS?|seconds?)": "$1秒",
-        "([0-9]+) (SECOND?|second?)": "$1秒",
         "([0-9]+) (MINUTES?|minutes?)": "$1分钟",
         "([0-9]+) (MINUTE?|minute?)": "$1分钟",
         "([0-9]+) (HOURS?|hours?)": "$1小时",
@@ -1861,7 +1733,27 @@
         "(.*) this session": "本次在线时间：$1",
         "(.*) ONLINE": "$1人在线",
         "([0-9]+)% towards next level": "离下一个等级还有$1%",
-        "\\(played (.*?)\\) has been nullified\\.": "（对局时间：$1）已被作废。",
+        "This user's winrate is not heavily affected if they lost their previous match. (.*)": "该玩家的胜率可能不会因他上一场比赛的落败而产生较大影响。$1",
+        "This user's winrate is not heavily affected if they won their previous match. (.*)": "该玩家的胜率可能不会因他上一场比赛的获胜而产生较大影响。$1",
+        "This user tends to continue losing if they lost their previous match. (.*)": "该玩家的胜率可能会因他上一场比赛的落败而降低。$1",
+        "This user tends to continue winning if they won their previous match (.*)": "该玩家的胜率可能会因他上一场比赛的获胜而提高。$1",
+        "This user tends to win if they lost their previous match. (.*)": "该玩家的胜率可能会因他上一场比赛的落败而提高。$1",
+        "This user tends to lose if they won their previous match. (.*)": "该玩家的胜率可能会因他上一场比赛的获胜而降低。$1",
+        "This user has a high winrate against openers. (.*)": "该玩家对开局策略有很高的胜率。$1",
+        "This user has a high winrate against striders. (.*)": "该玩家对火力策略有很高的胜率。$1",
+        "This user has a high winrate against inf ds'ers. (.*)": "该玩家对挖掘策略有很高的胜率。$1",
+        "This user has a high winrate against plonkers. (.*)": "该玩家对反击策略有很高的胜率。$1",
+        "This user has a low winrate against openers. (.*)": "该玩家对开局策略有很低的胜率。$1",
+        "This user has a low winrate against striders. (.*)": "该玩家对火力策略有很低的胜率。$1",
+        "This user has a low winrate against inf ds'ers. (.*)": "该玩家对挖掘策略有很低的胜率。$1",
+        "This user has a low winrate against plonkers. (.*)": "该玩家对反击策略有很低的胜率。$1",
+        "This user has a low winrate against plonkers. (.*)": "该玩家对反击策略有很低的胜率。$1",
+        "This user has a high average VS compared to other players (.*)": "该玩家的VS高于平均水平 $1",
+        "This user has a high average APM compared to other players (.*)": "该玩家的APM高于平均水平 $1",
+        "This user has a high average PPS compared to other players (.*)": "该玩家的PPS高于平均水平 $1",
+        "This user has a low average VS compared to other players (.*)": "该玩家的VS低于平均水平 $1",
+        "This user has a low average APM compared to other players (.*)": "该玩家的APM低于平均水平 $1",
+        "This user has a low average PPS compared to other players (.*)": "该玩家的PPS低于平均水平 $1",
         "Bottled Snowman(.*)": "瓶装雪人$1",
         "(.*)The remains of a once great snowman...(.*)": "$1曾经是个大雪人$1",
         "(.*)Badge awarded to those with a Bronze rank 'Rolling The Snowman' achievement.": "该徽章颁发给在“滚动的雪雪弗斯”成就中达到青铜级成就的玩家",
@@ -1881,7 +1773,7 @@
         "([0-9]+) GAMES WON": "$1场获胜",
         "([0-9]+) TARGETING YOU": "$1人瞄准你",
         "ago • was #([0-9,]+), no score set this week": "前 • 曾经是#$1，本周无成绩",
-        "(\\d+:\\d+) - CLICK TO CANCEL": "$1 - 点击取消",
+        "([0-9:]+) • CLICK TO CANCEL": "$1 • 点击取消",
         "VICTORY IN ([0-9]+)": "在$1秒后获胜",
         "changing (.*) requires a restart to fully go in effect. hit F5 on your keyboard to restart.": "更改 $1 需要重启才能完全生效。按 F5 在你的键盘上重启。",
         "JOINED (.*)":"注册时间：$1",
@@ -2004,6 +1896,7 @@
     };
 
     // ===== 游戏内替换 =====
+    // 由 scripts/sync-revive.cjs 嵌入 source.js，发布时仍只需要单个油猴脚本。
     function createReviveTranslation({ page, enabled, debug, prompts, imageData, fontData }) {
         const KEY = '__iotranslateRevive';
         if (page[KEY]) return page[KEY];
@@ -2032,7 +1925,7 @@
         const updateState = () => {
             if (status.bridge && fontReady) status.state = 'ready';
         };
-
+    
         function waitForTextures(font) {
             const bases = [...new Set([...font.fontTextures.values()].map(texture => texture.baseTexture))];
             if (!bases.length || bases.some(base => !base)) return Promise.reject(new Error('No font textures'));
@@ -2062,7 +1955,7 @@
                 check();
             });
         }
-
+    
         // 精确替代 hun 的工厂调用；不修改 XHR、Image 或全局字体构造器。
         function makeFont(Font, engine, options) {
             if (!enabled || options.fnt !== 'res/font/hun.fnt') return new Font(options);
@@ -2137,7 +2030,27 @@
             } catch (error) { fallback(error); }
             return result;
         }
-
+    
+        let promptFont;
+        // 注册表仍持有游戏原字体；等待两套字体加载后再通知游戏。
+        function registerFont(Font, engine, options) {
+            if (!enabled || options.fnt !== 'res/font/hun.fnt') return new Font(options);
+            let remaining = 2;
+            const loaded = () => { if (--remaining === 0) options.onload(); };
+            const original = new Font({ ...options, onload: loaded });
+            promptFont = makeFont(Font, engine, { ...options, onload: loaded });
+            // 游戏给全局字体配置 renderer 时，同时配置独立提示字体。
+            const setRenderer = original.setRasterizeRenderer;
+            if (typeof setRenderer === 'function') {
+                original.setRasterizeRenderer = function(...args) {
+                    const returned = setRenderer.apply(this, args);
+                    promptFont?.setRasterizeRenderer?.(...args);
+                    return returned;
+                };
+            }
+            return original;
+        }
+    
         function attachLabel(label, descriptor) {
             if (!label || labels.has(label)) return;
             const state = { raw: descriptor.get.call(label) };
@@ -2160,14 +2073,17 @@
             Object.defineProperty(label, 'text', {
                 configurable: true,
                 get() { return descriptor.get.call(this); },
-                set(value) { descriptor.set.call(this, translate(value)); },
+                set(value) {
+                    const translated = translate(value);
+                    if (descriptor.get.call(this) !== translated) descriptor.set.call(this, translated);
+                },
             });
             labels.set(label, state);
             if (!fontReady) pendingLabels.add(new WeakRef(label));
             status.labels++;
             label.text = state.raw;
         }
-
+    
         function capture(refs) {
             try {
                 const descriptor = Object.getOwnPropertyDescriptor(refs.Text.prototype, 'text');
@@ -2191,7 +2107,7 @@
             } catch (error) { fail('incompatible', error); }
             finally { restoreBlob(); }
         }
-
+    
         function patchSource(source) {
             const id = '[$A-Z_a-z][$\\w]*';
             const unique = regex => {
@@ -2215,14 +2131,18 @@
             if (!section.includes('res/font/hun.fnt')) throw new Error('Font registry changed');
             const factories = [...section.matchAll(new RegExp(`new\\s+${engine}\\.Font\\(`, 'g'))];
             if (factories.length !== 1) throw new Error('Font factory changed');
+            const promptSection = source.slice(other.index, after.index);
+            const fontPattern = new RegExp(`(this\\.label(?:[123])?\\s*=\\s*new\\s+${engine}\\.Text\\(\\s*["']{2}\\s*,\\s*\\{\\s*font\\s*:\\s*)${fonts}\\.get\\(["']hun["']\\)`, 'g');
+            if ([...promptSection.matchAll(fontPattern)].length !== 4) throw new Error('Expected four prompt font anchors');
+            const patchedPrompts = promptSection.replace(fontPattern, (_, prefix) => `${prefix}globalThis.${KEY}.getPromptFont(${fonts}.get("hun"))`);
             const bridge = `globalThis.${KEY}.capture({Text:${engine}.Text,other:${other[1]}.zenith.ns.zenithprompts,self:${self[1]}.zenith.ns.zenithpromptsself}),`;
             const factory = registry.index + factories[0].index;
             // 先校验所有锚点，再一次性修改；字体调用必须早于组件桥接执行。
-            return source.slice(0, factory) + `globalThis.${KEY}.makeFont(${engine}.Font,${engine},` +
-                source.slice(factory + factories[0][0].length, after.index) + bridge + source.slice(after.index);
+            return source.slice(0, factory) + `globalThis.${KEY}.registerFont(${engine}.Font,${engine},` +
+                source.slice(factory + factories[0][0].length, other.index) + patchedPrompts + bridge + source.slice(after.index);
         }
-
-        const api = { getReport: () => ({ ...status }), makeFont, capture };
+    
+        const api = { getReport: () => ({ ...status }), makeFont, registerFont, getPromptFont: original => promptFont || original, capture };
         if (!enabled) return api;
         page[KEY] = api;
         WrappedBlob = new Proxy(OriginalBlob, {
@@ -2758,7 +2678,7 @@
 
         // 添加红色提示文本
         const warningText = document.createElement('div');
-        warningText.textContent = '此功能会改变游戏内字体并可能影响性能。更改双人复活汉化状态需刷新后生效。';
+        warningText.textContent = '更改双人复活汉化状态需刷新后生效。';
         warningText.style.cssText = `
             color: #ff6b6b;
             font-size: 12px;
