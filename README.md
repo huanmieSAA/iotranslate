@@ -55,7 +55,7 @@
 ```text
 %USERPROFILE%/AppData/Local/Programs/tetrio-desktop/resources
 ```
-
+如遇白屏进不去等问题，请先卸载TETR.IO并在官方链接下载原始版本重新安装后再进行以上步骤https://tetr.io/about/desktop/
 >
 ></details>
 
