@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TETR.IO中文翻译
 // @namespace    https://github.com/huanmieSAA/iotranslate
-// @version      2.2.9
+// @version      2.3.1
 // @description  将TETR.IO中的大部分可编辑内容翻译成中文。制作鸣谢：mrz,xb，渣渣120，B4093以及方块群友。
 // @match        https://*.tetr.io/*
 // @grant        GM_registerMenuCommand
@@ -271,9 +271,9 @@
         "CLICK TO INVITE A FRIEND": "点此邀请好友",
         "READY!": "准备！",
         READY: "准备",
-        "": "",
-        "": "",
-        "": "",
+        "WORKSHOP CRAFTING": "工坊制作",
+        "BUILD TOYS TO CLIMB THE TOWER": "拼搭玩具，攀登高塔",
+        "special mod": "特殊模组",
         "": "",
         "": "",
         "": "",
@@ -822,14 +822,19 @@
         "this achievement does not have a leaderboard": "此成就不予提供排行榜",
         "GRAND AUDIENCE": "最佳观众",
         'Type a message containing "gg" within 10 seconds after spectating a Quick Play world record being broken': "在观看快速游戏世界纪录被打破后的10秒内在公共频道发送包含“gg”的信息",
-        '"You\'re not gonna want to miss this one!" -Arena Ticket Scalper': "“您绝对不想错过这次精彩时刻！” -场馆黄牛",
+        '\"You\'re not gonna want to miss this one!\" —Arena Ticket Scalper': "\"这场比赛你绝对不想错过！\"——竞技场黄牛",
         "THE FOOL II": "愚者 II",
         "highest floor discovered with the \"Mutation\" mod": "在启用“突变”模组的情况下抵达的最高楼层",
         "Only a fool would commit heresy this blatantly.": "只有愚者才敢如此明目张胆地亵渎禁忌。",
         "ROLLING THE SNOWMAN 2024": "堆雪人 2024",
-        "": "",
-        "": "",
-        "": "",
+        "TOY COLLECTOR": "玩具收藏家",
+        "unique toys built total in the \"Workshop Crafting\" mod (there are 136 total!)": "在“工坊制作”模组中累计制作的不同玩具数量（共136种！）",
+        "THE CRAFTSMAN": "工匠",
+        "highest floor discovered with the \"Workshop Crafting\" mod": "在启用“工坊制作”模组的情况下抵达的最高层数",
+        "A lesser craftsman might scratch their head and think, \"Surely no kid would ask for a full-sized carousel. This must be a prank.\" The veterans have come to find the kids' audacity charming.": "普通的工匠可能会挠头心想：“肯定不会有小孩要一个真实大小的旋转木马，这一定是个恶作剧。”而老手们却觉得孩子们这种异想天开非常可爱。",
+        "\"Ethical? Of course it's ethical to be working our elves this hard... they have magical powers!\" —Workshop Supervisor": "“道德？让小精灵们这么拼命干活当然符合道德……他们可是有魔法的！”——工坊主管",
+        "ZENITH SPEEDRUN": "登顶速通",
+        "Reach Floor 10 as fast as possible while retaining HYPERSPEED": "在保持最高等级推进器的情况下尽快到达第10层",
         //举报相关文本
         REPORT: "举报",
         "please choose a category to report": "请选择向TETR.IO管理员报告",
@@ -1058,8 +1063,11 @@
         "add salt to the board (prevent snow accumulating on it)": "在方块上撒点盐（雪不会堆积在方块上）",
         "CHANGE SETTINGS FOR": "设置",
         "DESKTOP SETTINGS": "桌面客户端设置",
-        "": "",
-        "": "",
+        "DISABLING VSYNC WILL USE MORE SYSTEM RESOURCES.": "禁用垂直同步将使用更多系统资源。",
+        "use raw input":"启用原始输入",
+        "maximum framerate": "最大帧率",
+        "EFFICIENT": "节能",
+        "DARING":"激进",
         //键位文本
         CONTROLS: "键位",
         "forfeit game": "退出游戏",
@@ -1197,6 +1205,7 @@
         "hide network warning icons": "隐藏网络警告图标",
         "warn me when the game is not focused": "焦点不在游戏时提醒",
         "show the welcome guide": "显示新玩家引导",
+        "do not display other players in quick play": "在快速游戏中不显示其他玩家",
         //通知相关文本
         "room configuration updated!":"房间设置已更新！",
         "changing VSYNC MODE requires a full restart to go in effect. close TETR.IO, then reopen it.": "更改垂直同步模式后，需要完全重启游戏才能生效。请关闭 TETR.IO，然后重新启动。",
@@ -1515,6 +1524,8 @@
         "Rolling The Snowman": "滚动的雪雪弗斯",
         "achievement.": "成就。",
         "EVENT ENDS IN": "活动结束倒计时：",
+        "EVENT HAS ENDED": "活动已结束",
+        DAY: "天",
         DAYS: "天",
         "At the end of the year, your rank in the achievement will grant you a": "本年度结束时，将会以您的该成就排名会奖励您一个",
         "special badge": "特别徽章",
@@ -1835,11 +1846,50 @@
         "Do not limit the frame rate. This may slow down other programs on your computer.": "不限制帧率。这可能会降低电脑上其他程序的运行速度。",
         "If enabled, allow chatting between yourself and other players in Tetra League.": "启用后，允许你与其他Tetra 联赛玩家进行聊天。",
         "If enabled, show how much time you've played TETR.IO for.": "启用后，将显示你在 TETR.IO 上的游戏时长。",
+        "If enabled, use TETR.IO's native input system.": "启用后，将使用 TETR.IO 的原生输入系统。",
+        "The maximum allowed resources TETR.The maximum allowed framerate. The higher, the more system resources TETR. IO may use. may use.": "允许 TETR.IO 所能运行的最高帧率。帧率越高，TETR.IO 所能使用的系统资源越多。",
+        "If enabled, other players will not be shown live in Quick Play unless you spectate them manually.": "启用后，除非你手动观战，否则在快速游戏中将不显示其他玩家的实时画面。",
+        "Novice Craftsman":"新手工匠",
+        "\"Hey, new guy! We've got a request for a rocking horse. Fetch me a Z piece!\"":"\"嘿，新来的！有人想要一匹摇木马。快给我拿个Z形方块！\"",
+        "Badge awarded to those with a Bronze rank 'The Craftsman' achievement.":"授予获得青铜级“工匠”成就者的徽章。",
+        "Apprentice Craftsman":"学徒工匠",
+        "\"Swords are a common request around here. When a kid asks for a sword, NEVER make a real one.\"":"\"剑是这儿很常见的订单。如果有小孩要剑，绝对不要做真的。\"",
+        "Badge awarded to those with a Silver rank 'The Craftsman' achievement.":"授予获得白银级“工匠”成就者的徽章。",
+        "Advanced Craftsman":"进阶工匠",
+        "\"The boss is really impressed with those Umbrellas and Pickaxes you built. Keep it up!\"":"\"老板对你做的那些雨伞和镐子印象非常深刻。继续保持！\"",
+        "Badge awarded to those with a Gold rank 'The Craftsman' achievement.":"授予获得黄金级“工匠”成就者的徽章。",
+        "Expert Craftsman":"专家工匠",
+        "\"First it's a cannon, then a street lamp, and now a pistol??? You really are a jack of all trades.\"":"\"先是大炮，然后是路灯，现在又是手枪？？？你真是个样样精通的全才。\"",
+        "Badge awarded to those with a Platinum rank 'The Craftsman' achievement.":"授予获得铂金级“工匠”成就者的徽章。",
+        "Renowned Craftsman":"知名工匠",
+        "\"Are the rumors about you true..? Is it really true that you can create ANYTHING?\"":"\"关于你的传闻是真的吗……？你真的什么都能做出来吗？\"",
+        "Grandmaster Craftsman":"宗师工匠",
+        "\"This is the COOLEST water gun ever!!!\"":"\"这是史上最酷的水枪！！！\"",
+        "Badge awarded to those with a Diamond rank 'The Craftsman' achievement.":"授予获得钻石级“工匠”成就者的徽章。",
+        "Badge awarded to those with a top-10 placement in the 'The Craftsman' achievement.":"授予获得“工匠”成就前十名的徽章。",
+        "Bottled Snowman":"瓶装雪人",
+        "The remains of a once great snowman...":"曾经是个大雪人...",
+        "Awarded for holding a Silver rank 'Rolling The Snowman' achievement during the 2024 'Snowball Board' event":"该徽章授予给在2024年“滚雪球”活动中获得银牌“滚动的雪雪弗斯”成就的玩家",
+        "":"",
+        "":"",
+        "":"",
+        "":"",
+        "":"",
+        "":"",
+        "":"",
+        "":"",
+        "":"",
+        "":"",
+        "":"",
+        "":"",
+        "":"",
+        "":"",
+        "":"",
+        "":""
     };
 
     // 特殊文本
     const specialTextMap = {
-
         "DISABLING\\s+VSYNC\\s+HAS\\s+MIXED\\s+RESULTS\\s+DEPENDING\\s+ON\\s+HARDWARE\\s+AND\\s+SOFTWARE\\s+CONFIGURATIONS,\\s*": "关闭垂直同步的效果因硬件和软件配置而异，",
         "AND\\s+WILL\\s+USE\\s+MORE\\s+SYSTEM\\s+RESOURCES\\.": "且会占用更多系统资源。",
         "([0-9]+) (SECONDS?|seconds?)": "$1秒",
@@ -1851,6 +1901,7 @@
         "([0-9]+) (MONTHS?|months?)": "$1个月",
         "([0-9]+) (YEARS?|years?)": "$1年",
         "(.*) FROM NOW": "$1后",
+        "TOY COLLECTION(.*)":"玩具收藏$1",
         "(.*) ago": "$1前",
         "JOINED (.*) AGO -": "$1前加入游戏 - ",
         "JOINED (.*) AGO": "$1前加入游戏",
@@ -1863,37 +1914,6 @@
         "(.*) ONLINE": "$1人在线",
         "([0-9]+)% towards next level": "离下一个等级还有$1%",
         "\\(played (.*?)\\) has been nullified\\.": "（对局时间：$1）已被作废。",
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        "Bottled Snowman(.*)": "瓶装雪人$1",
-        "(.*)The remains of a once great snowman...(.*)": "$1曾经是个大雪人$1",
-        "(.*)Badge awarded to those with a Bronze rank 'Rolling The Snowman' achievement.": "该徽章颁发给在“滚动的雪雪弗斯”成就中达到青铜级成就的玩家",
-        "(.*)Badge awarded to those with a Silver rank 'Rolling The Snowman' achievement.": "该徽章颁发给在“滚动的雪雪弗斯”成就中达到白银级成就的玩家",
-        "(.*)Badge awarded to those with a Gold rank 'Rolling The Snowman' achievement.": "该徽章颁发给在“滚动的雪雪弗斯”成就中达到黄金级成就的玩家",
-        "(.*)Badge awarded to those with a Platinum rank 'Rolling The Snowman' achievement.": "该徽章颁发给在“滚动的雪雪弗斯”成就中达到铂金级成就的玩家",
-        "(.*)Badge awarded to those with a Diamond rank 'Rolling The Snowman' achievement.": "该徽章颁发给在“滚动的雪雪弗斯”成就中达到钻石级成就的玩家",
-        "(.*)Badge awarded to those with a top-10 placement in the 'Rolling The Snowman' achievement.": "该徽章颁发给在“滚动的雪雪弗斯”成就中排名前十的玩家",
-        "SEASON ([0-9]+) ENDS": "第$1赛季将结束于",
-        "SEASON ([0-9]+) STARTS": "第$1赛季将开始于",
-        "SEASON ([0-9]+)": "第$1赛季",
         "Winrate (.*)": "胜率 $1",
         "SPECTATE (.*)": "旁观$1",
         "(.+) - INTERFACE": "$1 - 菜单",
@@ -2353,6 +2373,30 @@
         style.textContent = Object.entries(pseudoElementMap)
             .map(([selector, value]) => `${selector}{content:${JSON.stringify(value)};}`)
             .join("\n");
+        // Zenith 模组和锁定提示共用 5rem 高的说明框，避开固定顶距，保留切换动画。
+        style.textContent += `
+            #zenith_deck_infos { container-type: inline-size; }
+            #zenith_deck_infos > .zenith_deck_info:not(.generic) {
+                top: 0;
+                bottom: 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: .15rem;
+            }
+            #zenith_deck_infos > .zenith_deck_info:not(.generic) > :is(h1, p) {
+                line-height: 1.15;
+            }
+            /* 长说明换成两行时，为上下边框留出空间。 */
+            @container (max-width: 38rem) {
+                #zenith_deck_infos > .zenith_deck_info[data-for="allspin"] > p {
+                    font-size: min(1rem, 6cqi);
+                }
+            }
+            @container (max-width: 22rem) {
+                #zenith_deck_infos > .zenith_deck_info:not(.generic) > h1 { font-size: 1.75rem; }
+                #zenith_deck_infos > .zenith_deck_info:not(.generic) > p { font-size: min(1rem, 6cqi); }
+            }`;
         document.head.appendChild(style);
     }
 
@@ -2525,14 +2569,29 @@
         let title = tooltip.getAttribute("title");
         if (title) {
             const original = title;
-            if (lowerTooltipMap.hasOwnProperty(title.toLowerCase())) {
-                title = lowerTooltipMap[title.toLowerCase()];
-                if (tooltip.hasAttribute("data-original-title")) {
-                    tooltip.removeAttribute("data-original-title");
-                    if (config.debug === 1) translationStats.writes++;
+            // 优先匹配完整标题。徽章的名称、引语和说明可逐行查词，保留空行和缩进。
+            const key = title.toLowerCase();
+            let matched = Object.hasOwn(lowerTooltipMap, key);
+            if (matched) {
+                title = lowerTooltipMap[key];
+            } else if (/[\r\n]/.test(title)) {
+                const lines = title.split(/(\r\n?|\n)/);
+                const keys = lines.map(line => line.trim().toLowerCase());
+                matched = keys.some(k => k && Object.hasOwn(lowerTooltipMap, k));
+                if (matched) {
+                    title = lines.map((line, i) => {
+                        const k = keys[i];
+                        if (!k) return line;
+                        if (!Object.hasOwn(lowerTooltipMap, k)) return applySpecialMaps(line);
+                        return line.replace(line.trim(), () => lowerTooltipMap[k]);
+                    }).join("");
                 }
-            } else {
+            }
+            if (!matched) {
                 title = applySpecialMaps(title);
+            } else if (tooltip.hasAttribute("data-original-title")) {
+                tooltip.removeAttribute("data-original-title");
+                if (config.debug === 1) translationStats.writes++;
             }
             if (title !== original) {
                 tooltip.setAttribute("title", title);
@@ -2582,6 +2641,10 @@
 
     function enqueueTranslation(node) {
         if (!node.isConnected || ![Node.ELEMENT_NODE, Node.TEXT_NODE].includes(node.nodeType)) return;
+        if (node.id === "snowball_timer") {
+            measureTranslationBatch("event-timer", 1, () => replaceText(node));
+            return;
+        }
         const leagueBlock = getLiveLeagueBlock(node.nodeType === Node.ELEMENT_NODE ? node : node.parentNode);
         if (leagueBlock) {
             measureTranslationBatch("league-block", 1, () => replaceText(node));
@@ -2657,6 +2720,11 @@
         installSpectatorHeaderWriter();
         for (const mutation of mutationsList) {
             if (mutation.type === "childList") {
+                // 游戏每 500ms 重建整个倒计时。在绘制前一次处理标题、天数和时间，避免逐个排队。
+                if (mutation.target?.id === "snowball_timer") {
+                    enqueueTranslation(mutation.target);
+                    continue;
+                }
                 for (const node of mutation.addedNodes) enqueueTranslation(node);
                 // 跨片期间删除子节点会改变实时 childNodes 迭代位置，补扫父节点。
                 if (activeWalk && mutation.removedNodes.length) enqueueTranslation(mutation.target);
