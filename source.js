@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         TETR.IO中文翻译
 // @namespace    https://github.com/huanmieSAA/iotranslate
-// @version      2.3.3
-// @description  将TETR.IO中的大部分可编辑内容翻译成中文。制作鸣谢：mrz,xb，渣渣120，B4093以及方块群友。2.3.3更新：由于IO官方已禁止任何替换本体资源的行为，双人模式复活文本已下放。
+// @version      2.3.4
+// @description  将TETR.IO中的大部分可编辑内容翻译成中文。制作鸣谢：mrz,xb，渣渣120，B4093以及方块群友。2.3.4更新：由于IO官方已禁止任何替换本体资源的行为，双人模式复活文本已下放。
 // @match        https://*.tetr.io/*
 // @grant        unsafeWindow
 // @grant        GM_getValue
@@ -1516,7 +1516,7 @@
         "EVENT HAS ENDED": "活动已结束",
         DAY: "天",
         DAYS: "天",
-        "At the end of the year, your rank in the achievement will grant you a": "本年度结束时，将会以您的该成就排名会奖励您一个",
+        "At the end of the year, your performance will grant you a": "本年度结束时，将会以您完成该成就的次序为编号奖励您一个",
         "special badge": "特别徽章",
         "This achievement was part of the December 2024 event. It is no longer available.": "此成就是2024年12月的一部分。它将不再可用。",
         "LOVERS' PROMISE": "真爱之誓",
@@ -1533,11 +1533,12 @@
         'Escape floor 1 while using the reversed "PENTR.IO" mod': "在启用“PENTR.IO”模组下抵达第二层",
         "You'll never escape who you are.": "你永远无法改变你是谁。",
         "you'll never escape who you are": "你永远无法改变你是谁",
-        "": "",
-        "": "",
-        "": "",
-        "": "",
-        "": "",
+        "OVERTIME!": "",
+        "Haven't collected all 3+★ toys yet?": "还没有收集到所有 3+★ 玩具吗？",
+        "Enable the": "启用",
+        "mod to get tougher requests!": "模组以获得更具挑战性的玩具生产订单！",
+        "TOY COLLECTION":"玩具收藏",
+        "COMPLETE!": "完成！",
         //周边
         MERCH: "周边",
         "Welcome to the official TETR.IO merch store": "欢迎光临 TETR.IO 官方商城",
@@ -1859,10 +1860,9 @@
         "Bottled Snowman":"瓶装雪人",
         "The remains of a once great snowman...":"曾经是个大雪人...",
         "Awarded for holding a Silver rank 'Rolling The Snowman' achievement during the 2024 'Snowball Board' event":"该徽章授予给在2024年“滚雪球”活动中获得银牌“滚动的雪雪弗斯”成就的玩家",
-        "":"",
-        "":"",
-        "":"",
-        "":"",
+        "Toy Completionist":"玩具收藏家",
+        "\"And just like that, the year concludes and we may rest soundly. See you next year!\"":"\"所有工作完成了！年终将至，我们可以安心休息了。明年见！\"",
+        "Badge awarded to those who completed 136/136 toys in their collection during the 2026 'Workshop Crafting' event.":"该徽章授予给在2026年“工坊制作”活动中完成全部136/136个玩具收藏的玩家。",
         "":"",
         "":"",
         "":"",
@@ -1890,7 +1890,6 @@
         "([0-9]+) (MONTHS?|months?)": "$1个月",
         "([0-9]+) (YEARS?|years?)": "$1年",
         "(.*) FROM NOW": "$1后",
-        "TOY COLLECTION(.*)":"玩具收藏$1",
         "(.*) ago": "$1前",
         "JOINED (.*) AGO -": "$1前加入游戏 - ",
         "JOINED (.*) AGO": "$1前加入游戏",
